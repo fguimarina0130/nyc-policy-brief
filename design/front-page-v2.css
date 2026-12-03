@@ -224,3 +224,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 #today>.secondary>*{max-width:750px;margin-inline:auto}
 @media(max-width:660px){.digest{gap:6px}.digest .brief{padding:9px 6px;min-height:98px;gap:5px}.digest .brief strong{font-size:14px}.digest .brief .num{min-width:1.2em}#today>.story{padding:17px 14px 19px}.story .story-head .date{font-size:9px}.story .story-body{font-size:17px}}
 @media(max-width:345px){.digest .brief{min-height:0}}
+
+
+/* Match callout edges to the body text, independently of callout type size. */
+@property --sprinter-prose-measure {
+ syntax:"<length>";
+ inherits:true;
+ initial-value:680px;
+}
+.story .story-body{--sprinter-prose-measure:68ch}
+.story .story-body>p,.story .story-body>aside,.story .story-body>ul{
+ max-width:min(100%,var(--sprinter-prose-measure,680px));
+}
+.story .story-body>.imp,.story .story-body>.bio{font-size:14px}
